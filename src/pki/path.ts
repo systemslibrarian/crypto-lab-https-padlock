@@ -83,7 +83,17 @@ async function signedBy(
   parent: x509.X509Certificate,
 ): Promise<boolean> {
   try {
-    return await child.verify({ publicKey: parent.publicKey }, webCrypto)
+    // `signatureOnly` is load-bearing, and it is the whole of this function's
+    // job. Without it the library ALSO checks the certificate's validity
+    // window, against Date.now(), and reports an expired certificate as a
+    // signature that does not check out -- a different claim, and a false one.
+    // Validity is promise 4's business, measured against the instant pinned in
+    // clock.ts, and the walk checks each certificate's window separately.
+    //
+    // This was not hypothetical: the pinned GitHub leaf expired on 29 November
+    // 2026, and from the 30th the real chain told students that nobody in the
+    // trusted list had vouched for it while four unit tests said otherwise.
+    return await child.verify({ publicKey: parent.publicKey, signatureOnly: true }, webCrypto)
   } catch {
     // A malformed signature, an unsupported curve, a key that cannot be
     // imported: all of them mean "this did not verify". Fail closed.

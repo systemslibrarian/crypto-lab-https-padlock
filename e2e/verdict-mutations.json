@@ -67,8 +67,8 @@
     },
     "signature-verify-inverted": {
       "file": "src/pki/path.ts",
-      "find": "    return await child.verify({ publicKey: parent.publicKey }, webCrypto)",
-      "replace": "    return !(await child.verify({ publicKey: parent.publicKey }, webCrypto))",
+      "find": "    return await child.verify({ publicKey: parent.publicKey, signatureOnly: true }, webCrypto)",
+      "replace": "    return !(await child.verify({ publicKey: parent.publicKey, signatureOnly: true }, webCrypto))",
       "kills": {
         "promise-vouched": {
           "test": "one flipped bit turns the vouching verdict red and names why",
