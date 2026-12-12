@@ -169,6 +169,10 @@ npm run test:mutation   # prove the tests bite (see below)
 npm run mint:toy     # re-mint the toy hierarchy (rotates its keys)
 ```
 
+## Further reading
+
+- [Curve status · December 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) — shared dated notice and source links.
+
 ## Related Demos
 
 - **[Chain of Trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/)** — path
