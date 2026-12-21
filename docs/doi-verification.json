@@ -1,0 +1,86 @@
+{
+  "checkedUtc": "2026-12-21T00:23:33.582592+00:00",
+  "scope": "Bibliographic DOI and edition verification plus scoped reading of the cited interface/validation sections. No new scientific reading credit, full accuracy acceptance or cryptanalysis. Full Further reading/Accuracy rollout tracks remain unchanged.",
+  "catalog": "https://docs.google.com/spreadsheets/d/1vHIyL88IBZHCdwqUG6-ilhVkJpnoqcpyl6CZCqxT-kM/edit",
+  "catalogSearchesForUnresolvedReferences": [
+    "All Papers N1:N62480 searched in bounded chunks for each exact DOI.",
+    "All Papers B1:B62480 searched in bounded chunks for Extension Definitions and Service Identity in TLS.",
+    "Google Drive keyword searches RFC 6066 and RFC 9525 did not establish either document identity. No catalog absence is inferred."
+  ],
+  "records": [
+    {
+      "catalogId": "CL21396",
+      "catalogRowAtCheck": 46196,
+      "doi": "10.17487/RFC5280",
+      "crossrefDoi": "10.17487/rfc5280",
+      "title": "Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
+      "authors": [
+        "D. Cooper",
+        "S. Santesson",
+        "S. Farrell",
+        "S. Boeyen",
+        "R. Housley",
+        "W. Polk"
+      ],
+      "year": 2008,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc5280",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5280",
+      "sourceSectionsConsulted": "6",
+      "catalogIdentityStatus": "verified"
+    },
+    {
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "doi": "10.17487/RFC9525",
+      "crossrefDoi": "10.17487/rfc9525",
+      "title": "Service Identity in TLS",
+      "authors": [
+        "P. Saint-Andre",
+        "R. Salz"
+      ],
+      "year": 2023,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9525",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9525",
+      "sourceSectionsConsulted": "6.2–6.3",
+      "catalogIdentityStatus": "unresolved; no absence or ownership claim"
+    },
+    {
+      "catalogId": "CL31224",
+      "catalogRowAtCheck": 57736,
+      "doi": "10.17487/RFC9846",
+      "crossrefDoi": "10.17487/rfc9846",
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+      "authors": [
+        "E. Rescorla"
+      ],
+      "year": 2026,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9846",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9846",
+      "sourceSectionsConsulted": "4.2.2",
+      "catalogIdentityStatus": "verified"
+    },
+    {
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "doi": "10.17487/RFC6066",
+      "crossrefDoi": "10.17487/rfc6066",
+      "title": "Transport Layer Security (TLS) Extensions: Extension Definitions",
+      "authors": [
+        "D. Eastlake 3rd"
+      ],
+      "year": 2011,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc6066",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6066",
+      "sourceSectionsConsulted": "3",
+      "catalogIdentityStatus": "unresolved; no absence or ownership claim"
+    }
+  ]
+}

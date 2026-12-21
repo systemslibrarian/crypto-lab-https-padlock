@@ -210,12 +210,19 @@
         </section>
 
         <section id="next" class="card" aria-labelledby="next-h"></section>
+      </main>
 
         <section id="further-reading" class="card" aria-labelledby="further-reading-h">
           <h2 id="further-reading-h">Further reading</h2>
+          <p>These standards explain the certificate checks and message fields shown in this lesson.</p>
+          <ul role="list">
+            <li role="listitem" data-paper-id="CL21396"><strong>Certificate chain and padlock checks.</strong> D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley and W. Polk. <cite>Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile</cite>. RFC 5280, RFC Editor, 2008. <a href="https://doi.org/10.17487/RFC5280" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5280</a>. Section 6 describes certification-path validation; this lab implements a teaching subset.</li>
+            <li role="listitem"><strong>Website-name check.</strong> P. Saint-Andre and R. Salz. <cite>Service Identity in TLS</cite>. RFC 9525, RFC Editor, 2023. <a href="https://doi.org/10.17487/RFC9525" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9525</a>. Sections 6.2 and 6.3 distinguish the name to check from the certificate's name and explain DNS-name matching.</li>
+            <li role="listitem" data-paper-id="CL31224"><strong>ClientHello bytes.</strong> E. Rescorla. <cite>The Transport Layer Security (TLS) Protocol Version 1.3</cite>. RFC 9846, RFC Editor, 2026. <a href="https://doi.org/10.17487/RFC9846" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9846</a>. Section 4.2.2 defines the ClientHello message encoded in the byte view.</li>
+            <li role="listitem"><strong>Server-name field.</strong> D. Eastlake 3rd. <cite>Transport Layer Security (TLS) Extensions: Extension Definitions</cite>. RFC 6066, RFC Editor, 2011. <a href="https://doi.org/10.17487/RFC6066" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6066</a>. Section 3 defines the server_name extension shown inside ClientHello.</li>
+          </ul>
           <p><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md" target="_blank" rel="noopener noreferrer">Curve status · December 2026</a> — shared dated notice and source links.</p>
         </section>
-      </main>
 
       <footer class="scripture-footer">
         <p class="footer-links">

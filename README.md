@@ -171,6 +171,17 @@ npm run mint:toy     # re-mint the toy hierarchy (rotates its keys)
 
 ## Further reading
 
+The page's reading section is visible outside `<main>`, after the lesson and before
+the footer. DOI metadata was checked against Crossref and the RFC Editor on
+**21 December 2026 UTC**. This citation update does not claim a full literature or
+cryptographic accuracy review; [the verification record](docs/doi-verification.json)
+preserves the evidence and the two unresolved Master Catalog identities.
+
+- **Certificate chain and padlock checks:** D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley and W. Polk. *Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile*. RFC 5280, RFC Editor, 2008. [doi:10.17487/RFC5280](https://doi.org/10.17487/RFC5280). Section 6 defines path validation; this lab remains a teaching subset. Catalog CL21396.
+- **Website-name check:** P. Saint-Andre and R. Salz. *Service Identity in TLS*. RFC 9525, RFC Editor, 2023. [doi:10.17487/RFC9525](https://doi.org/10.17487/RFC9525). Sections 6.2 and 6.3 cover identifier and DNS-name matching. Catalog identity unresolved.
+- **ClientHello bytes:** E. Rescorla. *The Transport Layer Security (TLS) Protocol Version 1.3*. RFC 9846, RFC Editor, 2026. [doi:10.17487/RFC9846](https://doi.org/10.17487/RFC9846). Section 4.2.2 defines the encoded message. Catalog CL31224.
+- **Server-name field:** D. Eastlake 3rd. *Transport Layer Security (TLS) Extensions: Extension Definitions*. RFC 6066, RFC Editor, 2011. [doi:10.17487/RFC6066](https://doi.org/10.17487/RFC6066). Section 3 defines the server_name extension. Catalog identity unresolved.
+
 - [Curve status · December 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) — shared dated notice and source links.
 
 ## Related Demos
