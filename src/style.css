@@ -111,6 +111,8 @@ body {
   display: flex; align-items: flex-start; justify-content: space-between;
   gap: clamp(1rem, 4vw, 3rem); flex-wrap: wrap;
   margin: clamp(1rem, 3vw, 2rem) 0 1.5rem;
+  padding: 1.25rem 0 1.5rem;
+  border-bottom: 1px solid var(--border);
 }
 .cl-hero-main { flex: 1 1 22rem; min-width: min(100%, 20rem); }
 .cl-hero-title { margin: 0; font-size: clamp(1.6rem, 3.8vw, 2.7rem); font-weight: 700; line-height: 1.1; letter-spacing: 0.01em; }
@@ -126,8 +128,72 @@ body {
 .cl-hero-why-text { margin: 0.35rem 0 0; font-size: 0.95rem; line-height: 1.5; }
 @media (max-width: 640px) {
   .cl-hero { flex-direction: column; }
+  /* In a column the 22rem basis is a HEIGHT: without this the title block
+     stood 22rem tall on a phone, with an empty gap above the aside. */
+  .cl-hero-main { min-width: 0; flex-basis: auto; }
   .cl-hero-why { flex-basis: auto; width: 100%; }
 }
+
+/* ── Exhibit strip (one jump menu, the same look in every lab) ─────────────
+   --strip-line is the cell boundary: --border-strong, the lab's control
+   border, which reaches 3:1 against the page and against a cell. Each cell
+   draws its own top and left line; the list draws the right and bottom edge.
+   The cell rules carry #app because `#app a` above would otherwise repaint the
+   links as underlined prose links and push the focus ring outside the list,
+   where `overflow: hidden` clips it. */
+.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+#app .exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#app .exhibit-strip-item[aria-selected="true"],
+#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* A strip link lands its exhibit just under the sticky top bar. */
+main > section { scroll-margin-top: 5rem; }
 
 /* ── Cards ────────────────────────────────────────────────────────────────── */
 .card {
@@ -322,14 +388,41 @@ details > .details-body { padding: 0 0.8rem 0.8rem; }
 }
 .next-item-why { font-size: 0.88rem; color: var(--text-dim); margin: 0.2rem 0 0; }
 
-/* ── Scripture footer (master template 3.3) ───────────────────────────────── */
-.scripture-footer {
-  margin-top: clamp(1.5rem, 4vw, 2.5rem); padding-top: 1.1rem;
-  border-top: 1px solid var(--border);
-  color: var(--text-dim); font-size: 0.88rem; text-align: center;
+/* ── The end of the page: Further reading, Related demos, the verse ─────────
+   All three sit in #app after <main>, so they share its column. The rules
+   that `#app h2`, `#app p` and `#app a` would override carry #app too. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
 }
-.scripture-footer p { margin: 0 0 0.5rem; }
-.footer-links { overflow-wrap: anywhere; }
+#further-reading h2,
+#app .related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+#app .related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+#app .related-demos a:hover,
+#app .related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+#app .scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
 
 /* ── Motion ───────────────────────────────────────────────────────────────── */
 /* The only animation on the page: the check rows resolving when a site or a

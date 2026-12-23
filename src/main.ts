@@ -488,9 +488,37 @@ function setMode(mode: 'lesson' | 'explore'): void {
   void refresh()
 }
 
+/* ── The exhibit strip ────────────────────────────────────────────────────── */
+
+/**
+ * The strip links every exhibit. The sections are empty when the browser first
+ * reads a link such as #quiz, so a shared link is followed again once the page
+ * has rendered; and the link of the exhibit being read is marked. An exhibit is
+ * current from the moment its top reaches the line just under the sticky top
+ * bar; above the first one the mark stays where it was.
+ */
+function watchStrip(): void {
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('nav.exhibit-strip a.exhibit-strip-item')]
+  const targets = links.map((link) => document.getElementById(link.hash.slice(1)))
+  targets.find((target) => target && `#${target.id}` === location.hash)?.scrollIntoView({ block: 'start' })
+  const mark = (): void => {
+    let current = -1
+    targets.forEach((target, i) => {
+      if (target && target.getBoundingClientRect().top <= 100) current = i
+    })
+    if (current < 0) return
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'true')
+      else link.removeAttribute('aria-current')
+    })
+  }
+  mark()
+  window.addEventListener('scroll', mark, { passive: true })
+}
+
 function boot(): void {
   renderIntro()
-  void refresh()
+  void refresh().then(watchStrip)
 }
 
 boot()
