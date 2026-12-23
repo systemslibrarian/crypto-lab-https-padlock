@@ -32,12 +32,12 @@
     "note": "Section 3 defines the server_name extension shown inside ClientHello."
   },
   {
-    "label": "Certificate checks skipped outside the browser",
+    "label": "Certificate validation broken outside the browser",
     "citation": "M. Georgiev, S. Iyengar, S. Jana, R. Anubhai, D. Boneh and V. Shmatikov. The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software. Proceedings of the 2012 ACM Conference on Computer and Communications Security (CCS), pp. 38-49, 2012.",
     "doi": "10.1145/2382196.2382204",
     "catalogId": "CL10331",
     "checkedUtc": "2026-12-23",
-    "note": "Shows that certificate validation was completely broken in many security-critical applications and libraries outside the browser, leaving every connection they made open to a man-in-the-middle, and traces the cause to confusing TLS library APIs: what happens when a client does not perform the checks this lab runs."
+    "note": "Shows that certificate validation was completely broken in many security-critical applications and libraries outside the browser, leaving every connection they made open to a man-in-the-middle, and traces the cause to confusing TLS library APIs: what happens when a client gets the checks this lab runs wrong."
   },
   {
     "label": "Chain-validation flaws in TLS libraries",
@@ -45,7 +45,7 @@
     "doi": "10.1109/sp.2014.15",
     "catalogId": "CL18461",
     "checkedUtc": "2026-12-23",
-    "note": "Tests TLS libraries with certificates mutated from parts of real ones and finds validation flaws, among them libraries in which any server with a valid version 1 certificate could act as a rogue certificate authority, and browsers that reported an expired, self-signed certificate as expired but not as open to a man-in-the-middle: the date and vouching checks of Steps 3 and 4, done wrong in real code."
+    "note": "Tests TLS libraries with certificates mutated from parts of real ones and finds serious validation flaws, among them libraries in which any server with a valid version 1 certificate could act as a rogue certificate authority, and browsers and libraries that reported an expired, self-signed certificate only as expired, not as open to a man-in-the-middle: the vouching check of Step 4, done wrong or hidden behind a milder warning in real code."
   },
   {
     "label": "Hostname-matching flaws in TLS libraries",
@@ -61,7 +61,7 @@
     "doi": "10.1145/3433210.3453100",
     "catalogId": "CL11137",
     "checkedUtc": "2026-12-23",
-    "note": "Studies phishing sites served over HTTPS with certificates from certificate authorities, and finds the authorities' issuance and revocation practices fall short of what is expected of them, using real abusive certificates from the wild: the flawless certificate for the wrong site of Step 5, outside this lab."
+    "note": "Studies phishing sites served over HTTPS with certificates from certificate authorities, finds that the authorities' issuance and revocation practices fall short of what is expected of them, and confirms this with abusive certificates used in real phishing attacks: the flawless certificate for the wrong site of Step 5, seen outside this lab."
   },
   {
     "label": "Curve status · December 2026",
