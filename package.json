@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run reading:check && npm run typecheck && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.e2e.json --noEmit",
     "test": "vitest run",
@@ -16,7 +16,9 @@
     "mint:toy": "node scripts/mint-toy-pki.mjs",
     "mutate": "node scripts/mutate.mjs",
     "test:mutation": "node scripts/mutate.mjs run",
-    "sync:kills": "node scripts/sync-kill-claims.mjs"
+    "sync:kills": "node scripts/sync-kill-claims.mjs",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

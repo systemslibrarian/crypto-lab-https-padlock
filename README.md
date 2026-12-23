@@ -171,31 +171,35 @@ npm run mint:toy     # re-mint the toy hierarchy (rotates its keys)
 
 ## Further reading
 
-The page's reading section is visible outside `<main>`, after the lesson and before
-the footer. DOI metadata was checked against Crossref and the RFC Editor on
-**21 December 2026 UTC**. This citation update does not claim a full literature or
-cryptographic accuracy review; [the verification record](docs/doi-verification.json)
-preserves the evidence and the two unresolved Master Catalog identities.
+<!-- BEGIN GENERATED FURTHER READING -->
 
-- **Certificate chain and padlock checks:** D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley and W. Polk. *Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile*. RFC 5280, RFC Editor, 2008. [doi:10.17487/RFC5280](https://doi.org/10.17487/RFC5280). Section 6 defines path validation; this lab remains a teaching subset. Catalog CL21396.
-- **Website-name check:** P. Saint-Andre and R. Salz. *Service Identity in TLS*. RFC 9525, RFC Editor, 2023. [doi:10.17487/RFC9525](https://doi.org/10.17487/RFC9525). Sections 6.2 and 6.3 cover identifier and DNS-name matching. Catalog identity unresolved.
-- **ClientHello bytes:** E. Rescorla. *The Transport Layer Security (TLS) Protocol Version 1.3*. RFC 9846, RFC Editor, 2026. [doi:10.17487/RFC9846](https://doi.org/10.17487/RFC9846). Section 4.2.2 defines the encoded message. Catalog CL31224.
-- **Server-name field:** D. Eastlake 3rd. *Transport Layer Security (TLS) Extensions: Extension Definitions*. RFC 6066, RFC Editor, 2011. [doi:10.17487/RFC6066](https://doi.org/10.17487/RFC6066). Section 3 defines the server_name extension. Catalog identity unresolved.
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
 
-- [Curve status · December 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) — shared dated notice and source links.
+- **Certificate chain and padlock checks.** D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley and W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. [doi:10.17487/RFC5280](https://doi.org/10.17487/RFC5280). Section 6 describes certification-path validation; this lab implements a teaching subset.
+- **Website-name check.** P. Saint-Andre and R. Salz. Service Identity in TLS. RFC 9525, RFC Editor, 2023. [doi:10.17487/RFC9525](https://doi.org/10.17487/RFC9525). Sections 6.2 and 6.3 distinguish the name to check from the certificate's name and explain DNS-name matching.
+- **ClientHello bytes.** E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. [doi:10.17487/RFC9846](https://doi.org/10.17487/RFC9846). Section 4.2.2 defines the ClientHello message encoded in the byte view.
+- **Server-name field.** D. Eastlake 3rd. Transport Layer Security (TLS) Extensions: Extension Definitions. RFC 6066, RFC Editor, 2011. [doi:10.17487/RFC6066](https://doi.org/10.17487/RFC6066). Section 3 defines the server_name extension shown inside ClientHello.
+- **Certificate checks skipped outside the browser.** M. Georgiev, S. Iyengar, S. Jana, R. Anubhai, D. Boneh and V. Shmatikov. The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software. Proceedings of the 2012 ACM Conference on Computer and Communications Security (CCS), pp. 38-49, 2012. [doi:10.1145/2382196.2382204](https://doi.org/10.1145/2382196.2382204). Shows that certificate validation was completely broken in many security-critical applications and libraries outside the browser, leaving every connection they made open to a man-in-the-middle, and traces the cause to confusing TLS library APIs: what happens when a client does not perform the checks this lab runs.
+- **Chain-validation flaws in TLS libraries.** C. Brubaker, S. Jana, B. Ray, S. Khurshid and V. Shmatikov. Using Frankencerts for Automated Adversarial Testing of Certificate Validation in SSL/TLS Implementations. 2014 IEEE Symposium on Security and Privacy, pp. 114-129, 2014. [doi:10.1109/sp.2014.15](https://doi.org/10.1109/sp.2014.15). Tests TLS libraries with certificates mutated from parts of real ones and finds validation flaws, among them libraries in which any server with a valid version 1 certificate could act as a rogue certificate authority, and browsers that reported an expired, self-signed certificate as expired but not as open to a man-in-the-middle: the date and vouching checks of Steps 3 and 4, done wrong in real code.
+- **Hostname-matching flaws in TLS libraries.** S. Sivakorn, G. Argyros, K. Pei, A. D. Keromytis and S. Jana. HVLearn: Automated Black-Box Analysis of Hostname Verification in SSL/TLS Implementations. 2017 IEEE Symposium on Security and Privacy, pp. 521-538, 2017. [doi:10.1109/sp.2017.46](https://doi.org/10.1109/sp.2017.46). Learns, for certificate name patterns such as wildcards, the set of hostnames each TLS library accepts, and finds eight violations of the matching rules, several of them open to a man-in-the-middle: the name check of Step 2, done wrong in real libraries and applications.
+- **Valid certificates on phishing sites.** D. Kim, H. Cho, Y. Kwon, A. Doupé, S. Son, G.-J. Ahn and T. Dumitraş. Security Analysis on Practices of Certificate Authorities in the HTTPS Phishing Ecosystem. Proceedings of the 2021 ACM Asia Conference on Computer and Communications Security (ASIA CCS), pp. 407-420, 2021. [doi:10.1145/3433210.3453100](https://doi.org/10.1145/3433210.3453100). Studies phishing sites served over HTTPS with certificates from certificate authorities, and finds the authorities' issuance and revocation practices fall short of what is expected of them, using real abusive certificates from the wild: the flawless certificate for the wrong site of Step 5, outside this lab.
+- **Curve status · December 2026.** Crypto Lab. Curve status · December 2026. [Dated notice and sources](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md). Shared dated notice and source links.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) preserves the DOI evidence and the two unresolved Master Catalog identities.
 
 ## Related Demos
 
-- **[Chain of Trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/)** — path
-  building versus RFC 5280 path validation, including every constraint this lab omits.
-- **[TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/)** — the
-  handshake itself, which this lab takes for granted.
-- **[Blind Hello](https://systemslibrarian.github.io/crypto-lab-blind-hello/)** — encrypting
-  the hostname this lab shows in the clear.
-- **[Downgrade Wire](https://systemslibrarian.github.io/crypto-lab-downgrade-wire/)** —
-  stripping the unauthenticated negotiation.
-- **[DNSSEC Chain](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/)** — a separate
-  trust system answering a different question.
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Chain of Trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/)
+- [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/)
+- [Blind Hello](https://systemslibrarian.github.io/crypto-lab-blind-hello/)
+- [Downgrade Wire](https://systemslibrarian.github.io/crypto-lab-downgrade-wire/)
+- [DNSSEC Chain](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Build & Verify
 

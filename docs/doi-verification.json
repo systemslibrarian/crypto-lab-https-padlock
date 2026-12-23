@@ -81,6 +81,85 @@
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6066",
       "sourceSectionsConsulted": "3",
       "catalogIdentityStatus": "unresolved; no absence or ownership claim"
+    },
+    {
+      "catalogId": "CL10331",
+      "doi": "10.1145/2382196.2382204",
+      "title": "The most dangerous code in the world: validating SSL certificates in non-browser software",
+      "authors": [
+        "Martin Georgiev",
+        "Subodh Iyengar",
+        "Suman Jana",
+        "Rishita Anubhai",
+        "Dan Boneh",
+        "Vitaly Shmatikov"
+      ],
+      "year": 2012,
+      "venue": "Proceedings of the 2012 ACM Conference on Computer and Communications Security (CCS)",
+      "pages": "38-49",
+      "citation": "M. Georgiev, S. Iyengar, S. Jana, R. Anubhai, D. Boneh and V. Shmatikov. The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software. Proceedings of the 2012 ACM Conference on Computer and Communications Security (CCS), pp. 38-49, 2012.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2382196.2382204",
+      "catalogIdentityStatus": "verified: OpenAlex title, year and first author match the catalog row"
+    },
+    {
+      "catalogId": "CL18461",
+      "doi": "10.1109/sp.2014.15",
+      "title": "Using Frankencerts for Automated Adversarial Testing of Certificate Validation in SSL/TLS Implementations",
+      "authors": [
+        "Chad Brubaker",
+        "Suman Jana",
+        "Baishakhi Ray",
+        "Sarfraz Khurshid",
+        "Vitaly Shmatikov"
+      ],
+      "year": 2014,
+      "venue": "2014 IEEE Symposium on Security and Privacy",
+      "pages": "114-129",
+      "citation": "C. Brubaker, S. Jana, B. Ray, S. Khurshid and V. Shmatikov. Using Frankencerts for Automated Adversarial Testing of Certificate Validation in SSL/TLS Implementations. 2014 IEEE Symposium on Security and Privacy, pp. 114-129, 2014.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2014.15",
+      "catalogIdentityStatus": "verified: OpenAlex title, year and first author match the catalog row"
+    },
+    {
+      "catalogId": "CL18421",
+      "doi": "10.1109/sp.2017.46",
+      "title": "HVLearn: Automated Black-Box Analysis of Hostname Verification in SSL/TLS Implementations",
+      "authors": [
+        "Suphannee Sivakorn",
+        "George Argyros",
+        "Kexin Pei",
+        "Angelos D. Keromytis",
+        "Suman Jana"
+      ],
+      "year": 2017,
+      "venue": "2017 IEEE Symposium on Security and Privacy",
+      "pages": "521-538",
+      "citation": "S. Sivakorn, G. Argyros, K. Pei, A. D. Keromytis and S. Jana. HVLearn: Automated Black-Box Analysis of Hostname Verification in SSL/TLS Implementations. 2017 IEEE Symposium on Security and Privacy, pp. 521-538, 2017.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2017.46",
+      "catalogIdentityStatus": "verified: OpenAlex title, year and first author match the catalog row"
+    },
+    {
+      "catalogId": "CL11137",
+      "doi": "10.1145/3433210.3453100",
+      "title": "Security Analysis on Practices of Certificate Authorities in the HTTPS Phishing Ecosystem",
+      "authors": [
+        "Doowon Kim",
+        "Haehyun Cho",
+        "Yonghwi Kwon",
+        "Adam Doupé",
+        "Sooel Son",
+        "Gail-Joon Ahn",
+        "Tudor Dumitraş"
+      ],
+      "year": 2021,
+      "venue": "Proceedings of the 2021 ACM Asia Conference on Computer and Communications Security (ASIA CCS)",
+      "pages": "407-420",
+      "citation": "D. Kim, H. Cho, Y. Kwon, A. Doupé, S. Son, G.-J. Ahn and T. Dumitraş. Security Analysis on Practices of Certificate Authorities in the HTTPS Phishing Ecosystem. Proceedings of the 2021 ACM Asia Conference on Computer and Communications Security (ASIA CCS), pp. 407-420, 2021.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3433210.3453100",
+      "catalogIdentityStatus": "verified: OpenAlex title, year and first author match the catalog row"
     }
   ]
 }

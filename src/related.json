@@ -1,0 +1,7 @@
+[
+  { "id": "chain-of-trust", "title": "Chain of Trust" },
+  { "id": "tls-handshake", "title": "TLS Handshake" },
+  { "id": "blind-hello", "title": "Blind Hello" },
+  { "id": "downgrade-wire", "title": "Downgrade Wire" },
+  { "id": "dnssec-chain", "title": "DNSSEC Chain" }
+]
